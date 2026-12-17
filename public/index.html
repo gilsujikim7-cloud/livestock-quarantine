@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AegisFarm KR · 방역 시뮬레이터</title><link rel="stylesheet" href="/style.css"><nav><a href="/" class="brand"><svg width="29" height="31" viewBox="0 0 30 32"><path fill="#0071e3" d="M15 0 29 5V15Q28 25 15 32 2 25 1 15V5Z"/><path fill="white" d="M5 8Q10 12 15 9Q20 12 25 8Q24 14 20 14L19 21Q15 25 11 21L10 14Q6 14 5 8"/></svg>AegisFarm <small>KR</small></a><a href="/#bi">통계</a><a href="/admin">데이터 수집 / 관리</a></nav><main>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<header><small>QUARANTINE SIMULATOR</small><h1>가축 방역 시뮬레이터</h1><p>한우·육우 사육 현황을 살펴보고 방역 자원 소요량을 추정하세요.</p></header>
+<div class="row"><select id="source"><option value="demo">예시 데이터</option><option value="real">수집 데이터</option></select><select id="prov"></select><input type="search" id="search" placeholder="시군 검색" aria-label="시군 검색"><button id="loc">◎ 내 위치</button></div>
+<div class="layout"><article><div class="row"><h2>사육 분포</h2><small id="count"></small><select id="layer"><option>히트맵 + 마커</option><option>히트맵</option><option>마커</option></select></div><div id="map">지도를 불러오는 중입니다</div><div id="cities"></div><p id="status"></p></article>
+<article><small>01　시나리오 설정</small><h2>방역 자원 계산</h2><div id="chips"></div><div class="row"><button id="one">단일 농가</button><button id="five">5개 농가</button></div>
+<label>질병 유형<select id="disease"><option value="FMD">구제역</option><option value="LSD">럼피스킨병</option></select></label>
+<label>발생 농가 수<input type="number" id="outbreak" min="1" value="1"></label>
+<label>바이알당 도즈<input type="number" id="size" value="10" min="1"></label>
+<button class="primary" id="run">소요량 계산하기 →</button><details><summary>모의 계산 기준 보기</summary>두 질병에 동일한 예시 산식을 사용합니다. 농가당 평균 두수 × 발생 농가 수를 반올림해 살처분 가정치로 두고 나머지는 두당 1도즈로 계산합니다. 200두당 1명, 농가당 2L, 인건비 15만 원/명, 소독약 5천 원/L, 백신 2천 원/도즈를 가정합니다. 보상비 제외.</details><p>교육용 추정치입니다. 실제 살처분·접종 결정은 방역 당국의 지침을 따르세요.</p></article></div>
+<section id="result" hidden></section><h2 id="bi">사육 현황 분석</h2><div class="charts"><article id="stack"></article><article id="donut"></article><article id="top"></article></div>
+<article><h2>방역 뉴스</h2><div id="news">Google News 연결 중…</div></article>
+<footer>AegisFarm KR　·　자료 참고 기관　가축위생방역지원본부　·　비공식 독립 프로젝트<br>기상 Open-Meteo · 대기질 CAMS via Open-Meteo</footer></main>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script><script defer src="/app.js"></script></html>
